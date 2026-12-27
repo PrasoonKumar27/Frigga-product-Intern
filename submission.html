@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frigga Cloud PM Challenge — Code0 (Prasoon Kumar)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --red: #dc2626;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.58;
+      font-size: 14.5px;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 32px 64px;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 44px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .cover .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .cover h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    .cover p {
+      margin: 0 0 24px;
+      color: #dbeafe;
+      font-size: 16px;
+      max-width: 680px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 18px;
+    }
+    .meta-item span { display: block; font-size: 11px; text-transform: uppercase; color: #93c5fd; letter-spacing: 0.06em; }
+    .meta-item strong { font-size: 14px; color: #fff; }
+    .meta-item a { color: #e0f2fe; text-decoration: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h2 { margin: 0 0 14px; font-size: 22px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 20px 0 8px; font-size: 16.5px; color: #1e293b; }
+    p { margin: 0 0 12px; color: #1e293b; }
+    ul, ol { margin: 6px 0 14px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    tr:nth-child(even) td { background: #fafcff; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 11.8px;
+      line-height: 1.45;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: var(--amber);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-red { background: #fee2e2; color: var(--red); }
+    .b-amber { background: #fef3c7; color: var(--amber); }
+    .b-purple { background: #f3e8ff; color: var(--purple); }
+    .b-blue { background: #dbeafe; color: var(--accent); }
+    .b-green { background: #d1fae5; color: var(--green); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fafcff;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: 14px; color: #0f172a; }
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+    .print-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .page { padding: 20px 14px 48px; }
+      .cover { padding: 28px 22px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .page { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; margin-bottom: 16px; }
+      .cover { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-btn { display: none; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <div class="page">
+
+    <!-- COVER -->
+    <div class="cover">
+      <div class="eyebrow">Frigga Cloud · Product Management Intern Challenge</div>
+      <h1>Code0 (CodeZero): Product Critique, Opportunities &amp; Flagship PRD</h1>
+      <p>From passive code topology to proactive change safety — a developer-grounded product proposal built around <code>fastapi/full-stack-fastapi-template</code>.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span>Candidate</span><strong>Prasoon Kumar</strong></div>
+        <div class="meta-item"><span>Product</span><strong><a href="https://marketplace.visualstudio.com/items?itemName=frigga.code0">Code0 (frigga.code0)</a></strong></div>
+        <div class="meta-item"><span>Repository Explored</span><strong><a href="https://github.com/fastapi/full-stack-fastapi-template">fastapi/full-stack-fastapi-template</a></strong></div>
+        <div class="meta-item"><span>Flagship PRD</span><strong>Change Preview (Blast-Radius)</strong></div>
+      </div>
+    </div>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <div class="card">
+      <span class="section-tag">Executive Summary</span>
+      <h2>Strategic Thesis</h2>
+      <p><strong>Code0</strong> makes a smart strategic bet: instead of replacing coding agents like Claude Code, OpenAI Codex, GitHub Copilot CLI, or Cursor, it acts as a <strong>local-first architectural context layer inside VS Code</strong> — unifying cross-repository Code Graphs, Function routing, grounded Chat, visual Git Trees, and two-phase Task approvals.</p>
+      <div class="callout">
+        <strong>Core Opportunity:</strong> Code0 is strong at mapping <em>what exists today</em>. Its highest-leverage next chapter is helping developers and AI agents reason about <strong>what breaks tomorrow</strong> (O1), <strong>why the agent saw specific context</strong> (O2), and <strong>where a human should start reading</strong> (O3).
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>12 Opportunities</h4>
+          <p>Grounded in real developer bottlenecks, scored via RICE, and sequenced into a 3-phase (6-month) roadmap.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3 Feature Proposals</h4>
+          <p>Blast-Radius Simulator (O1), Context Pack Inspector (O2), and Guided Architecture Tours (O3).</p>
+        </div>
+        <div class="mini-card">
+          <h4>Complete PRD + Flows</h4>
+          <p>Personas, user stories, FR/NFRs, architecture diagram, UI wireframes, 10-week milestones, KPIs &amp; ACs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: PRODUCT EXPERIENCE REPORT -->
+    <div class="card">
+      <span class="section-tag">Part 1 · Product Exploration</span>
+      <h2>Product Experience Report</h2>
+      <p><strong>Reference Repository:</strong> <a href="https://github.com/fastapi/full-stack-fastapi-template"><code>fastapi/full-stack-fastapi-template</code></a> — a production-ready monorepo combining <strong>FastAPI + SQLModel + Alembic + PostgreSQL</strong> (<code>backend/</code>), <strong>React + TypeScript + Vite + shadcn/ui</strong> (<code>frontend/</code>), an <strong>OpenAPI-generated TS client</strong> (<code>scripts/generate-client.sh → frontend/src/client/</code>), Docker Compose, Traefik, and GitHub Actions.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>What Works Well (Strengths)</h4>
+          <ul>
+            <li><strong>BYO-Agent Flexibility:</strong> Drives existing Claude Code, Codex, Copilot CLI, or Cursor credentials + free OpenRouter option.</li>
+            <li><strong>Local-First Privacy:</strong> Indexing, Git Tree, and agent turns stay on-device — removing enterprise IP blockers.</li>
+            <li><strong>Module vs. File Topology:</strong> Makes high-level architecture legible faster than raw folder browsing.</li>
+            <li><strong>Two-Phase Tasks Approval:</strong> Lets devs review a plan before an agent modifies files.</li>
+            <li><strong>Token Guardrails:</strong> Cuts blind directory-grepping loops inside grounded Chat.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Where Friction Appears (Gaps)</h4>
+          <ul>
+            <li><strong>No "What Breaks?" Preview:</strong> Graph shows current state, not the blast radius of a proposed edit.</li>
+            <li><strong>Implicit Codegen Boundaries:</strong> OpenAPI → <code>frontend/src/client/</code> has no direct import edge in static ASTs.</li>
+            <li><strong>Black-Box Context Packs:</strong> Hard to see why files were included or trimmed by token caps.</li>
+            <li><strong>Onboarding Hairball:</strong> Large graphs don't tell a new hire what order to read files.</li>
+            <li><strong>Disconnected Tests &amp; Infra:</strong> Pytest coverage, <code>.env</code>, and <code>compose.yml</code> sit outside the core flow.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: 12 OPPORTUNITIES & RICE -->
+    <div class="card page-break">
+      <span class="section-tag">Part 2 · Problem Research &amp; Prioritization</span>
+      <h2>12 Product Improvement Opportunities (RICE Scored)</h2>
+      <p>Formula: <code>RICE = (Reach × Impact × Confidence) / Effort</code> where Reach = 1–10, Impact = 0.5–3.0, Confidence = %, Effort = person-months (PM).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th><th>ID</th><th>Opportunity</th><th>Problem Solved</th><th>R</th><th>I</th><th>C</th><th>E</th><th>RICE</th><th>Phase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>O2</strong></td><td><strong>Context Pack Inspector ★</strong></td><td>Black-box token &amp; file selection in agent turns</td><td>9</td><td>2.5</td><td>90%</td><td>1.5</td><td><strong>13.5</strong></td><td>P1</td></tr>
+          <tr><td>2</td><td><strong>O1</strong></td><td><strong>Blast-Radius Simulator ★ (PRD)</strong></td><td>Unknown downstream breakage before commit/plan</td><td>9</td><td>3.0</td><td>85%</td><td>2.0</td><td><strong>11.5</strong></td><td>P1</td></tr>
+          <tr><td>3</td><td><strong>O3</strong></td><td><strong>Guided Architecture Tours ★</strong></td><td>Graph overload for unfamiliar devs &amp; new hires</td><td>8</td><td>2.0</td><td>85%</td><td>1.5</td><td><strong>9.1</strong></td><td>P2</td></tr>
+          <tr><td>4</td><td><strong>O5</strong></td><td>Test-Impact Mapper</td><td>Guessing which tests cover a touched module</td><td>8</td><td>2.0</td><td>80%</td><td>1.5</td><td><strong>8.5</strong></td><td>P2</td></tr>
+          <tr><td>5</td><td><strong>O4</strong></td><td>OpenAPI / Codegen Edge Bridge</td><td>Implicit links across generated SDK clients</td><td>7</td><td>2.5</td><td>85%</td><td>2.0</td><td><strong>7.4</strong></td><td>P1.1</td></tr>
+          <tr><td>6</td><td><strong>O7</strong></td><td>PR Architecture Diff Digest</td><td>Reviews miss circular deps &amp; layer violations</td><td>7</td><td>2.0</td><td>80%</td><td>2.0</td><td><strong>5.6</strong></td><td>P2</td></tr>
+          <tr><td>7</td><td><strong>O6</strong></td><td>Config, <code>.env</code> &amp; Infra Overlay</td><td>Hidden bugs in env keys, Docker &amp; CI files</td><td>7</td><td>2.0</td><td>75%</td><td>2.0</td><td><strong>5.3</strong></td><td>P3</td></tr>
+          <tr><td>8</td><td><strong>O8</strong></td><td>Commit-Linked Stale-Doc Alerts</td><td>READMEs &amp; diagrams rot silently after merges</td><td>6</td><td>1.5</td><td>75%</td><td>1.5</td><td><strong>4.5</strong></td><td>P3</td></tr>
+          <tr><td>9</td><td><strong>O10</strong></td><td>Graph Query Language</td><td>Slow manual clicking in large monorepos</td><td>5</td><td>2.0</td><td>80%</td><td>2.0</td><td><strong>4.0</strong></td><td>P3</td></tr>
+          <tr><td>10</td><td><strong>O9</strong></td><td>Agent Execution Replay</td><td>Hard to debug why a BYO agent got stuck</td><td>6</td><td>2.0</td><td>65%</td><td>2.5</td><td><strong>3.1</strong></td><td>P3</td></tr>
+          <tr><td>11</td><td><strong>O12</strong></td><td>First-Run Health-Check Map</td><td>Slow local setup (DB seed, pre-start scripts)</td><td>5</td><td>1.5</td><td>70%</td><td>2.0</td><td><strong>2.6</strong></td><td>P3</td></tr>
+          <tr><td>12</td><td><strong>O11</strong></td><td>Dead Code Confidence View</td><td>Fear of deleting unused legacy routes/helpers</td><td>4</td><td>1.5</td><td>70%</td><td>2.5</td><td><strong>1.7</strong></td><td>Backlog</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Why O1 for Full PRD?</strong> O2 is the fastest quick win (RICE 13.5), while <strong>O1 delivers the highest strategic impact (3.0/3.0)</strong> — upgrading Code0's two-phase Tasks approval gate and turning the Code Graph from a passive viewer into a pre-commit safety moat.</p>
+    </div>
+
+    <!-- SECTION 3: THREE FEATURE PROPOSALS -->
+    <div class="card">
+      <span class="section-tag">Part 3 · Feature Proposals</span>
+      <h2>Top Three Feature Proposals (Summary)</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. Change Preview (O1) <span class="badge b-blue">Full PRD</span></h4>
+          <p><strong>Problem:</strong> Devs &amp; agents miss downstream breakage across routes, generated SDKs, and tests.</p>
+          <p><strong>Solution:</strong> Diff-aware blast-radius subgraph with 4 risk tiers (<span class="badge b-red">Breaking</span> <span class="badge b-amber">Behavioral</span> <span class="badge b-purple">Stale</span> <span class="badge b-blue">Tests</span>) + one-click <em>Impact Contract</em> injected into agent turns &amp; Tasks approval.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Context Pack Inspector (O2)</h4>
+          <p><strong>Problem:</strong> Agent context selection is opaque; critical files get trimmed silently while noise eats tokens.</p>
+          <p><strong>Solution:</strong> Stacked token bar, inclusion reasons (<code>AST-caller</code>, <code>Route-hop</code>, <code>Pinned</code>), exclusion warnings, and git-tracked <code>.code0/context-rules.json</code>.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. Guided Architecture Tours (O3)</h4>
+          <p><strong>Problem:</strong> Unfamiliar devs hit "graph hairball" fatigue without knowing reading order.</p>
+          <p><strong>Solution:</strong> Interactive step-by-step tours in <code>.code0/tours/*.json</code>, synchronized with the Code Graph, AST-anchored with commit drift alerts.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px; color:#475569; font-size:13px;">Full 6-part proposal documents are saved individually in <code>03-proposals/</code> (Problem statement, Target users, Proposed solution, User workflow, Expected benefits, Technical considerations &amp; dependencies).</p>
+    </div>
+
+    <!-- SECTION 4: FULL PRD -->
+    <div class="card page-break">
+      <span class="section-tag">Part 4 · Product Requirements Document (PRD)</span>
+      <h2>PRD: Change Preview — Diff-Aware Blast-Radius Simulator</h2>
+
+      <h3>4.1 Objectives &amp; Non-Goals</h3>
+      <ul>
+        <li><strong>Objectives:</strong> (1) Prevent silent regressions before commit/merge; (2) Make AI agent edits contract-complete via a token-capped <em>Impact Contract</em>; (3) Elevate Code0's local Code Graph into a proactive pre-change safety net.</li>
+        <li><strong>Non-Goals (v1):</strong> Replacing CI/CD or type-checkers (<code>mypy</code>/<code>tsc</code>), running tests directly inside the preview (Phase 2 O5), or uploading source code off-device.</li>
+      </ul>
+
+      <h3>4.2 Target Personas &amp; Core User Stories</h3>
+      <ul>
+        <li><strong>Maya (Full-Stack Dev, Primary):</strong> Preview blast radius of uncommitted Git diff (<strong>P0</strong>); catch stale OpenAPI clients in <code>frontend/src/client/</code> (<strong>P0</strong>); send compact Impact Contract to Claude Code/Copilot (<strong>P0</strong>).</li>
+        <li><strong>Arjun (Tech Lead / Reviewer):</strong> See risk badges inside Tasks Phase-1 Plan Approval (<strong>P0</strong>); configure depth &amp; ignored paths in <code>.code0/impact-rules.json</code> (<strong>P1</strong>); detect cross-repo consumers (<strong>P2</strong>).</li>
+        <li><strong>Dev (New Hire / Intern):</strong> See provenance labels (<code>AST</code>, <code>OpenAPI</code>, <code>Heuristic</code>) and jump-to-line links (<strong>P1</strong>).</li>
+      </ul>
+
+      <h3>4.3 Key Functional &amp; Non-Functional Requirements</h3>
+      <table>
+        <thead><tr><th>Type</th><th>ID / Area</th><th>Requirement Summary</th><th>Target / Priority</th></tr></thead>
+        <tbody>
+          <tr><td>FR</td><td>FR-1..FR-6</td><td>Multi-entry trigger (Git diff, CodeLens, Tasks Phase-1), AST diff-to-symbol mapping, 4-tier risk badges, focused subgraph, edge confidence tags, token-capped Impact Contract export</td><td><strong>P0 (MVP)</strong></td></tr>
+          <tr><td>FR</td><td>FR-7..FR-8</td><td>OpenAPI → TS client adapter (<code>generate-client.sh</code> hint) &amp; <code>.code0/impact-rules.json</code></td><td><strong>P1 (v1.1)</strong></td></tr>
+          <tr><td>NFR</td><td>Latency</td><td>Single-repo blast-radius compute (&lt;50-line diff) on local cache</td><td><strong>&lt; 1.5 s (p95)</strong></td></tr>
+          <tr><td>NFR</td><td>Privacy</td><td>Source code bytes transmitted off-device by simulator</td><td><strong>0 bytes (local-first)</strong></td></tr>
+          <tr><td>NFR</td><td>Precision</td><td>False-positive rate on <span class="badge b-red">Breaking</span> alerts</td><td><strong>&lt; 10%</strong></td></tr>
+          <tr><td>NFR</td><td>Efficiency</td><td>Exported Impact Contract token reduction vs. raw files</td><td><strong>&ge; 70% reduction</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.4 End-to-End User Flow Diagram</h3>
+      <div class="svg-box">
+        <svg viewBox="0 0 820 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <rect x="8" y="25" width="132" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="74" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1. Edit / Plan</text>
+          <text x="74" y="67" text-anchor="middle" font-size="10" fill="#475569">ItemPublic schema</text>
+          <line x1="140" y1="55" x2="170" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="174" y="25" width="132" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="240" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">2. Trigger Preview</text>
+          <text x="240" y="67" text-anchor="middle" font-size="10" fill="#475569">Diff / CodeLens / Tasks</text>
+          <line x1="306" y1="55" x2="336" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="340" y="25" width="136" height="60" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="408" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">3. Local Graph BFS</text>
+          <text x="408" y="67" text-anchor="middle" font-size="10" fill="#475569">AST + OpenAPI (2-hop)</text>
+          <line x1="476" y1="55" x2="506" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="510" y="25" width="136" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="578" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">4. Risk Subgraph</text>
+          <text x="578" y="67" text-anchor="middle" font-size="10" fill="#475569">Breaking · Stale · Tests</text>
+          <line x1="646" y1="55" x2="676" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="680" y="25" width="132" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+          <text x="746" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">5. Impact Contract</text>
+          <text x="746" y="67" text-anchor="middle" font-size="10" fill="#475569">Sent to Agent / Commit</text>
+        </svg>
+      </div>
+
+      <h3>4.5 UI Wireframe — Change Preview Panel</h3>
+      <pre>
++---------------------------------------------------------------------------------+
+|  CODE0  >  CHANGE PREVIEW   [Target: Uncommitted Diff (2 files)]    [Depth: 2v] |
++---------------------------------------------------------------------------------+
+|  SUMMARY:  [!] 2 Breaking   [*] 3 Behavioral   [~] 1 Stale Codegen   [T] 2 Tests|
+|  Compute: 0.42s local  |  Confidence: [All v]          |  [Send Impact Contract]|
++------------------------------------+--------------------------------------------+
+|  IMPACTED CHECKLIST                |  FOCUSED IMPACT SUBGRAPH (6 of 84 nodes)   |
+|  [!] BREAKING (Red)                |         +------------------------+         |
+|   > api/routes/items.py            |         | models/item.py [ROOT]  |         |
+|     Edge: Static AST (High)        |         +-----------+------------+         |
+|   > frontend/src/routes/items.tsx  |          +----------+----------+           |
+|     Edge: OpenAPI Client (Med-Hi)  |          v                     v           |
+|  [~] STALE CODEGEN (Purple)        |  +---------------+     +----------------+  |
+|   > frontend/src/client/           |  | routes/items  |     | test_items.py  |  |
+|     Run: ./scripts/generate-client |  | [!] BREAKING  |     | [T] TEST       |  |
+|  [T] TESTS TO VERIFY (Blue)        |  +-------+-------+     +----------------+  |
+|   > tests/api/routes/test_items.py |          v  (OpenAPI)                      |
+|  [*] BEHAVIORAL (Amber)            |  +---------------+                         |
+|   > backend/app/main.py            |  | src/client/   | -> [!] items.tsx        |
++------------------------------------+--+---------------+-------------------------+</pre>
+
+      <h3>4.6 Implementation Milestones &amp; Success Metrics</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>10-Week Rollout</h4>
+          <ul>
+            <li><strong>M1 (Wk 1–2):</strong> AST diff spike &amp; local BFS benchmark (&lt;1.5s p95).</li>
+            <li><strong>M2 (Wk 3–5):</strong> MVP WebView, 4 risk tiers, CodeLens/Git triggers.</li>
+            <li><strong>M3 (Wk 6–7):</strong> Tasks Phase-1 alert, Impact Contract export, beta (25–50 devs).</li>
+            <li><strong>M4 (Wk 8–10):</strong> OpenAPI adapter, <code>.code0/impact-rules.json</code>, GA.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Success Metrics (90 Days Post-GA)</h4>
+          <ul>
+            <li><strong>North Star:</strong> Weekly Active Impact-Checked Changes.</li>
+            <li><strong>Adoption:</strong> &ge; 40% active users invoking &ge; 2×/week.</li>
+            <li><strong>Tasks Integration:</strong> &ge; 50% Phase-1 approvals with contract.</li>
+            <li><strong>Token Savings:</strong> &ge; 65% median reduction vs. raw files.</li>
+            <li><strong>False Positives:</strong> &lt; 10% dismissed on Breaking alerts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: CODE0 USAGE REFLECTION -->
+    <div class="card">
+      <span class="section-tag">Part 5 · AI Product Exploration</span>
+      <h2>Code0 Usage Reflection (5 Exploration Scenarios)</h2>
+      <div class="callout warn">
+        <strong>Pre-Submission Action:</strong> Open <code>fastapi/full-stack-fastapi-template</code> in VS Code with <code>frigga.code0</code> installed and replace each <code>[Record live observation]</code> line with your real session timings, agent used, and screenshots before submitting.
+      </div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Goal &amp; Code0 View</th><th>What Code0 Helps With</th><th>Independently Verified</th><th>Key Insight / Opportunity</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Repo topology<br/>(Code Graph)</td>
+            <td>Module-vs-file filtering separates backend, frontend, models &amp; routes.</td>
+            <td>Checked <code>main.py</code>, <code>compose.yml</code>, and <code>scripts/generate-client.sh</code>.</td>
+            <td>Needs infra &amp; codegen edges (<strong>O4, O6</strong>).<br/><em>[Record live observation]</em></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Auth &amp; JWT flow<br/>(Functions)</td>
+            <td>Surfaces route &amp; call links inside <code>login.py</code> and <code>security.py</code>.</td>
+            <td>Inspected <code>core/config.py</code>, <code>db.py</code>, and React auth hooks manually.</td>
+            <td>Needs step-by-step tours (<strong>O3</strong>).<br/><em>[Record live observation]</em></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Add field to <code>Item</code><br/>(Chat + Tasks)</td>
+            <td>Scopes context &amp; enforces Phase-1 plan review before edits.</td>
+            <td>Verified all 6 required layers (model, Alembic, route, OpenAPI, UI, Pytest).</td>
+            <td>Directly inspired <strong>O1 Blast-Radius PRD</strong>.<br/><em>[Record live observation]</em></td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>DB startup checks<br/>(Grounded Chat)</td>
+            <td>Narrows search to startup scripts rather than full repo grep.</td>
+            <td>Read <code>backend_pre_start.py</code> &amp; <code>compose.yml</code> healthchecks.</td>
+            <td>Needs Context Pack Inspector (<strong>O2</strong>).<br/><em>[Record live observation]</em></td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>Branch activity<br/>(Git Tree)</td>
+            <td>Prefix clustering &amp; branch lanes clarify parallel history.</td>
+            <td>Cross-checked with <code>git log --oneline -n 15</code> in terminal.</td>
+            <td>Link Git diffs to arch drift (<strong>O7, O8</strong>).<br/><em>[Record live observation]</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      Prepared by <strong>Prasoon Kumar</strong> for the Frigga Cloud Product Management Intern Challenge · Evaluated Product: <code>frigga.code0</code>
+    </div>
+  </div>
+</body>
+</html>
